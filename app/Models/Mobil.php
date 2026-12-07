@@ -34,4 +34,16 @@ class Mobil extends Model
     {
         return $this->belongsTo(JenisKendaraan::class, 'jenis_kendaraan_id');
     }
+    public function getGambarUrlAttribute(): string
+    {
+        if (! $this->gambar) {
+            return asset('assetsUser/img/car-1.png');   // gambar bawaan
+        }
+ 
+        return str_starts_with($this->gambar, 'car-')
+            ? asset('assetsUser/img/' . $this->gambar)       // aset template
+            : asset('storage/' . $this->gambar);             // hasil upload
+    }
 }
+
+

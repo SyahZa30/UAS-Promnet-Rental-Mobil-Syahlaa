@@ -28,7 +28,7 @@
                     <div class="categories-item p-4">
                         <div class="categories-item-inner">
                             <div class="categories-img rounded-top">
-                                <img src="{{ asset('assetsUser/img/car-1.png') }}" class="img-fluid w-100 rounded-top" alt="">
+                                <img src="{{ $mobil->gambar_url }}" class="img-fluid" alt="{{ $mobil->nama_mobil }}" />
                             </div>
                             <div class="categories-content rounded-bottom p-4">
                                 <h4>{{ $mobil->nama_mobil }}</h4>
@@ -116,7 +116,7 @@
         <div class="container-fluid banner py-5 wow zoomInDown" data-wow-delay="0.1s">
             <div class="container py-5">
                 <div class="banner-item rounded">
-                    <img src="{{ asset('assetsUser/img/banner-1.jpg') }}" class="img-fluid rounded w-100" alt="">
+                   <img src="{{ asset('assetsUser/img/banner-1.jpg') }}" class="img-fluid rounded w-100" alt="">
                     <div class="banner-content">
                         <h2 class="text-primary">Rent Your Car</h2>
                         <h1 class="text-white">Interested in Renting?</h1>

@@ -18,7 +18,12 @@
             </div>
             
           </div>
-
+          @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ session('success') }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          @endif
           <section class="panel">
             <div class="panel-header">
               <div>
@@ -27,12 +32,24 @@
               <span>Advanced Table</span></h2>
               <p class="text-muted mb-0">Searchable responsive table for orders and customer data.</p>
               </div>
-              <input class="form-control form-control-sm table-search" type="search" placeholder="Search orders" data-table-search="ordersTable" aria-label="Search orders">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <form action="{{ route('admin.mobil.index') }}" method="GET" class="d-flex gap-2">
+              <input type="text" name="q" value="{{ request('q') }}"
+                class="form-control" placeholder="Cari nama mobil...">
+              <button type="submit" class="btn-custom btn btn-primary">
+              <i class="bi bi-search"></i> Cari
+              </button>
+              </form>
+              <a href="{{ route('admin.mobil.create') }}" class="btn-custom btn btn-primary">
+              <i class="bi bi-plus-lg"></i> Tambah Mobil
+              </a>
+            </div>
             </div>
             <div class="table-responsive"><table class="table align-middle mb-0" id="ordersTable" data-searchable-table>
               <thead>
                 <tr>
                   <th>No</th>
+                  <th>Gambar</th>
                   <th>Armada & Kategori</th>
                   <th>Tarif Dalam Kota</th>
                   <th>Tarif Luar Kota</th>
@@ -40,11 +57,15 @@
                   <th>Stok</th>
                   <th class="text-end">Aksi</th>
                 </tr>
+            
               </thead>
             <tbody>
               @forelse ($mobils as $mobil)
               <tr>
-                <td class="fw-semibold">{{ $loop->iteration }}</td>
+                <td>{{ $mobils->firstItem() + $loop->index }}</td>
+                <td>
+                  <img src="{{ $mobil->gambar_url }}" alt="Gambar {{ $mobil->nama_mobil }}" class="img-thumbnail" style="max-height: 50px;">
+                </td>
                 <td class="table-product-name">
                   {{ $mobil->nama_mobil}} <br> {{ $mobil->jenisKendaraan->nama_jenis_kendaraan }} <br> {{ $mobil->transmisi }} <br> {{ $mobil->kapasitas_penumpang }}</td>
                 <td> Rp {{ number_format($mobil->harga_lepas_kunci, 0, ',', '.') }} <br> Rp {{ number_format($mobil->harga_dengan_sopir, 0, ',', '.') }} <br> Rp{{ number_format($mobil->harga_all_in, 0, ',', '.') }}</td>
@@ -58,18 +79,27 @@
                 <span class="badge-table failed">Habis</span>
                   @endif</td>
                 <td class="text-end">
-                  <a href="#" class="btn btn-light btn-sm">Edit</a>
-                  <a href="#" class="btn btn-danger btn-sm">Hapus</a>
+                  <a href="{{ route('admin.mobil.edit', $mobil) }}" class="btn btn-light btn-sm">Edit</a> <a href="{{ route('admin.mobil.show', $mobil) }}" class="btn btn-light btn-sm">Detail</a>
+                  <form action="{{ route('admin.mobil.destroy', $mobil) }}" class="d-inline" method="POST"
+                    onsubmit="return confirm('Hapus mobil ini?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-custom btn-custom-danger btn-custom-sm">
+                    <i class="bi bi-trash"></i> Hapus
+                    </button>
+                    </form>
                 </td>
               </tr>
               @empty
               <tr>
-                <td colspan="7" class="text-center">Belum ada data armada mobil.</td>
+                <td colspan="8" class="text-center">Belum ada data armada mobil.</td>
               </tr>
               @endforelse
             </tbody>
           </table>
         </div>
+        <div class="d-flex justify-content-center mt-3">
+          {{ $mobils->links() }}
+        </div>
       </main>
-
 @endsection

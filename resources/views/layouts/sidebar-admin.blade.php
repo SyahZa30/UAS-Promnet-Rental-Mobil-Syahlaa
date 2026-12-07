@@ -3,29 +3,34 @@
         <a class="brand-mark" href="{{ route('admin.dashboard') }}" aria-label="adminHMD dashboard">
           <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
           <span class="brand-copy">
-            <span class="brand-title">adminNAA</span>
+            <span class="brand-title">Syahlaa</span>
             <span class="brand-subtitle">Admin Template</span>
           </span>
         </a>
       </div>
 
       <nav class="sidebar-nav">
-        <a class="nav-link active" href="{{ route('admin.dashboard') }}" aria-current="page">
+        <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}" aria-current="page">
           <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
           <span class="nav-text">Dashboard</span>
         </a>
-        <a class="nav-link" href="{{ route('admin.data-mobil') }}">
+        <a class="nav-link {{ request()->routeIs('admin.mobil.*') ? 'active' : '' }}" href="{{ route('admin.mobil.index') }}">
           <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
           <span class="nav-text">Data Mobil</span>
         </a>
-        <a class="nav-link" href="add-user.html">
-          <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
-          <span class="nav-text">Add User</span>
-        </a>
+        <!-- data jenis kendaraan -->
+      <a class="nav-link {{ request()->routeIs('admin.jenis-kendaraan.*') ? 'active' : '' }}" href="{{ route('admin.jenis-kendaraan.index') }}">
+        <span class="nav-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
+        <span class="nav-text">Data Jenis Kendaraan</span>
+      </a>
+      
+  
+
+      </nav>
         
       <div class="sidebar-user">
         <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ asset('assetsAdmin/images/avatar/avatar.jpg') }}" alt="Admin Hasan">
-        <strong>Admin Nisriin</strong>
+        <strong>Admin Syahlaa</strong>
         <small>Active Workspace</small>
       </div>
 

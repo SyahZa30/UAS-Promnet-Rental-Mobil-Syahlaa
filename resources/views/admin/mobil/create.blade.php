@@ -1,0 +1,24 @@
+@extends('layouts.admin')
+
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Form Tambah Mobil</h5>
+        <p class="card-text">Silakan isi formulir di bawah ini untuk menambahkan mobil baru ke dalam sistem.</p>
+    <form action="{{ route('admin.mobil.store') }}" method="POST" enctype="multipart/form-data">
+      @csrf
+ 
+      @include('admin.mobil._form')
+ 
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-custom btn-custom-primary">
+          <i class="bi bi-check-lg"></i> Simpan
+        </button>
+        <a href="{{ route('admin.mobil.index') }}" class="btn-custom btn-custom-secondary">Batal</a>
+      </div>
+    </form>
+    </div>
+  </div>
+
+
+@endsection
