@@ -9,6 +9,18 @@
   <link rel="stylesheet" href="{{ asset('assetsAdmin/css/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assetsAdmin/vendors/bootstrap-icons/bootstrap-icons.css') }}">
   <link rel="stylesheet" href="{{ asset('assetsAdmin/css/style.css') }}">
+  <style>
+    .btn-custom
+    {padding: 6px 12px; border-radius: 6px; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;}
+    .btn-custom-primary
+    {background-color: #0d6efd !important; color: #ffffff !important;}
+    .btn-custom-warning
+    {background-color: #ffc107 !important; color: #000000 !important;}
+    .btn-custom-danger
+    {background-color: #dc3545 !important; color: #ffffff !important;}
+    .btn-custom-info
+    {background-color: #0dcaf0 !important; color: #000000 !important;}
+  </style>
 </head>
 
 <body>
@@ -25,9 +37,15 @@
             <span></span>
             <span></span>
           </button>
-
-          <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
-            <input class="form-control search-input" type="search" placeholder="Search users, orders, reports" aria-label="Search">
+          @php
+          $searchAction= route('admin.mobil.index');
+          if (request()->routeIs('admin.jenis-kendaraan.*'))
+            $searchAction = route('admin.jenis-kendaraan.index');
+          elseif (request()->routeIs('admin.pesanan.*'))
+            $searchAction = route('admin.pesanan.index');
+          @endphp
+          <form class="d-none d-md-flex ms-3 flex-grow-1" role="search" action=" {{ $searchAction }}" method="GET">
+            <input class="form-control search-input" type="search" placeholder="Cari Data Mobil, Jenis Kendaraan, dan Pesanan" aria-label="Search" name="search" value="{{ request('search') }}">
           </form>
 
           <div class="navbar-actions ms-auto">
@@ -58,38 +76,34 @@
 
             <div class="dropdown">
               <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <img class="avatar-img avatar-sm" src="{{ asset('assetsAdmin/images/avatar/avatar.jpg') }}" alt="Admin Hasan">
-                <span class="profile-name d-none d-sm-inline">Admin Hasan</span>
+                <img class="avatar-img avatar-sm rounded-circle object-fit-cover" style="width: 32px; height: 32px;" src="{{ asset('assetsAdmin/images/avatar/avatar-21.jpg') }}" alt="Admin Syahlaa">
+                <span class="profile-name d-none d-sm-inline">{{ Auth::user()->name }}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
-                <li><a class="dropdown-item" href="settings.html">Account settings</a></li>
+                <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Edit Profile</a></li>
+                <li><a class="dropdown-item" href="{{ route('user.beranda') }}">Lihat Website</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="login.html">Sign out</a></li>
+                <form method="POST" action="{{ route('logout') }}">
+                  @csrf
+                  <button type="submit" class="dropdown-item">Logout</button>
+                </form>
               </ul>
             </div>
           </div>
         </div>
       </nav>
-
-      <main class="dashboard-content">
-        <div class="container-fluid px-3 px-lg-4 py-4">
-          <div class="page-heading">
-            <div class="page-heading-copy">
-              <span class="page-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
-              <div>
                 
               @yield('content')
 
       <footer class="admin-footer">
         <div class="container-fluid px-3 px-lg-4">
-          <span>Copyright 2026 adminHMD. <br> Developed by <a target="_blank" class="fw-bold text-success" href="https://github.com/HasanMahmudDev">Md. Hasan Mahmud</a> • Distributed by <a target="_blank" class="fw-bold text-success" href="https://themewagon.com">ThemeWagon</a> </span>
-          <span>Professional dashboard template.</span>
+          <span>SEANDAINYA TRANS CIREBON <br> Developed by <a target="_blank" class="fw-bold text-success" href="https://github.com/SyahZa30">Syahlaa Rihhadatul'Aisy Zahara P</a></span>
         </div>
       </footer>
     </div>
+    </div>
   </div>
-
   <script src="{{ asset('assetsAdmin/js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('assetsAdmin/js/main.js') }}"></script>
 </body>

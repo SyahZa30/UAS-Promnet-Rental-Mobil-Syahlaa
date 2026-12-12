@@ -5,12 +5,7 @@
 <!-- Header Start -->
         <div class="container-fluid bg-breadcrumb">
             <div class="container text-center py-5" style="max-width: 900px;">
-                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Cars</h4>
-                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
-                    <li class="breadcrumb-item"><a href="{{ route('user.beranda') }}">Beranda</a></li>
-                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
-                    <li class="breadcrumb-item active text-primary">Categories</li>
-                </ol>    
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Pilihan Mobil SEANDAINYA TRANS CIREBON</h4>
             </div>
         </div>
         <!-- Header End -->
@@ -19,8 +14,8 @@
         <div class="container-fluid categories py-5">
             <div class="container py-5">
                 <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
-                    <h1 class="display-5 text-capitalize mb-3">Vehicle <span class="text-primary">Categories</span></h1>
-                    <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut amet nemo expedita asperiores commodi accusantium at cum harum, excepturi, quia tempora cupiditate! Adipisci facilis modi quisquam quia distinctio,
+                    <h1 class="display-5 text-capitalize mb-3">Pilihan Armada <span class="text-primary"> Kami</span></h1>
+                    <p class="mb-0">Temukan kendaraan yang paling sesuai dengan kebutuhan perjalanan Anda. Seluruh armada kami selalu dalam kondisi prima, bersih, wangi, dan siap menemani perjalanan di dalam maupun luar kota.
                     </p>
                 </div>
                 <div class="categories-carousel owl-carousel wow fadeInUp" data-wow-delay="0.1s">
@@ -33,7 +28,7 @@
                             <div class="categories-content rounded-bottom p-4">
                                 <h4>{{ $mobil->nama_mobil }}</h4>
                                 <div class="categories-review mb-4">
-                                    <div class="me-3">4.5 Review</div>
+                                    <div class="me-3">4.9 Review</div>
                                     <div class="d-flex justify-content-center text-secondary">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -53,10 +48,10 @@
                                         <i class="fa fa-car text-dark"></i> <span class="text-body ms-1">AT/MT</span>
                                     </div>
                                     <div class="col-4">
-                                        <i class="fa fa-gas-pump text-dark"></i> <span class="text-body ms-1">Petrol</span>
+                                        <i class="fa fa-gas-pump text-dark"></i> <span class="text-body ms-1">Pertamax</span>
                                     </div>
                                     <div class="col-4 border-end border-white">
-                                        <i class="fa fa-car text-dark"></i> <span class="text-body ms-1">2015</span>
+                                        <i class="fa fa-car text-dark"></i> <span class="text-body ms-1">2026</span>
                                     </div>
                                     <div class="col-4 border-end border-white">
                                         <i class="fa fa-cogs text-dark"></i> <span class="text-body ms-1">AUTO</span>
@@ -65,7 +60,6 @@
                                         <i class="fa fa-road text-dark"></i> <span class="text-body ms-1">27K</span>
                                     </div>
                                 </div>
-                                <a href="#" class="btn btn-primary rounded-pill d-flex justify-content-center py-3">Book Now</a>
                             </div>
                         </div>
                     </div>
@@ -81,29 +75,28 @@
         <div class="container-fluid steps py-5">
             <div class="container py-5">
                 <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
-                    <h1 class="display-5 text-capitalize text-white mb-3">Cental<span class="text-primary"> Process</span></h1>
-                    <p class="mb-0 text-white">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut amet nemo expedita asperiores commodi accusantium at cum harum, excepturi, quia tempora cupiditate! Adipisci facilis modi quisquam quia distinctio,
-                    </p>
+                    <h1 class="display-5 text-capitalize text-white mb-3">Alur Pemesanan<span class="text-primary"> SEANDAINYA TRANS</span></h1>
+                    <p class="mb-0 text-white">Proses penyewaan mobil di Seandainya Trans dirancang super praktis dan cepat. Cukup ikuti tiga langkah mudah di bawah ini untuk memulai perjalanan Anda.
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="steps-item p-4 mb-4">
-                            <h4>Come In Contact</h4>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, dolorem!</p>
+                            <h4>Buat Pesanan</h4>
+                            <p class="mb-0">Daftar akun, isi formulir pemesanan, atau hubungi admin kami untuk menentukan jadwal serta paket sewa yang Anda butuhkan.</p>
                             <div class="setps-number">01.</div>
                         </div>
                     </div>
                     <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
                         <div class="steps-item p-4 mb-4">
-                            <h4>Choose A Car</h4>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, dolorem!</p>
+                            <h4>Pilih Armada</h4>
+                            <p class="mb-0">Tentukan mobil impian Anda dari katalog armada kami yang lengkap, bersih, dan siap jalan.!</p>
                             <div class="setps-number">02.</div>
                         </div>
                     </div>
                     <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
                         <div class="steps-item p-4 mb-4">
-                            <h4>Enjoy Driving</h4>
-                            <p class="mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, dolorem!</p>
+                            <h4>Nikmati Perjalanan</h4>
+                            <p class="mb-0">Unit siap diantar atau diambil sesuai jadwal, dan Anda siap berkendara dengan aman serta nyaman!</p>
                             <div class="setps-number">03.</div>
                         </div>
                     </div>
@@ -118,12 +111,11 @@
                 <div class="banner-item rounded">
                    <img src="{{ asset('assetsUser/img/banner-1.jpg') }}" class="img-fluid rounded w-100" alt="">
                     <div class="banner-content">
-                        <h2 class="text-primary">Rent Your Car</h2>
-                        <h1 class="text-white">Interested in Renting?</h1>
-                        <p class="text-white">Don't hesitate and send us a message.</p>
+                        <h2 class="text-primary">Siap Berangkat?</h2>
+                        <h1 class="text-white">Siap Memulai Perjalanan?</h1>
                         <div class="banner-btn">
-                            <a href="#" class="btn btn-secondary rounded-pill py-3 px-4 px-md-5 me-2">WhatchApp</a>
-                            <a href="#" class="btn btn-primary rounded-pill py-3 px-4 px-md-5 ms-2">Contact Us</a>
+                            <a href="https://wa.me/6288218088298?s=t" class="btn btn-secondary rounded-pill py-3 px-4 px-md-5 me-2">WhatshApp</a>
+                            <a href="https://wa.me/6288218088298?s=t" class="btn btn-primary rounded-pill py-3 px-4 px-md-5 ms-2">Contact Us</a>
                         </div>
                     </div>
                 </div>

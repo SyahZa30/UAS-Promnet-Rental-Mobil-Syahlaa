@@ -43,19 +43,17 @@
         <div class="container-fluid topbar bg-secondary d-none d-xl-block w-100">
             <div class="container">
                 <div class="row gx-0 align-items-center" style="height: 45px;">
-                    <div class="col-lg-6 text-center text-lg-start mb-lg-0">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
                         <div class="d-flex flex-wrap">
-                            <a href="#" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Find A Location</a>
-                            <a href="tel:+01234567890" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+01234567890</a>
-                            <a href="mailto:example@gmail.com" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Example@gmail.com</a>
+                            <a href="https://maps.app.goo.gl/osCS9opR7Wef3XYD8" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Jl. Suci Banjarwangunan, Cirebon</a>
+                            <a href="tel:+6281717170481" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>081717170481</a>
+                            <a href="mailto:seandainyatranscr@gmail.com" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>seandainyatranscrb@gmail.com</a>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center text-lg-end">
+                    <div class="col-lg-4 text-center text-lg-end">
                         <div class="d-flex align-items-center justify-content-end">
-                            <a href="#" class="btn btn-light btn-sm-square rounded-circle me-3"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="btn btn-light btn-sm-square rounded-circle me-3"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="btn btn-light btn-sm-square rounded-circle me-3"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="btn btn-light btn-sm-square rounded-circle me-0"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.facebook.com/syahlaa.ra.1" class="btn btn-light btn-sm-square rounded-circle me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/seandainya_transcirebon?jplx=M250ZzJ0dmV3cWs=" class="btn btn-light btn-sm-square rounded-circle me-3"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -68,7 +66,7 @@
             <div class="container">
                 <nav class="navbar navbar-expand-lg navbar-light">
                     <a href="" class="navbar-brand p-0">
-                        <h1 class="display-6 text-primary"><i class="fas fa-car-alt me-3"></i></i>Cental</h1>
+                        <h1 class="display-6 text-primary"><i class="fas fa-car-alt me-3"></i></i>SEANDAINYA TRANS</h1>
                         <!-- <img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"> -->
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -76,24 +74,39 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarCollapse">
                         <div class="navbar-nav mx-auto py-0">
-                            <a href="#" class="nav-item nav-link active">Home</a>
-                            <a href="#" class="nav-item nav-link">About</a>
-                            <a href="#" class="nav-item nav-link">Service</a>
-                            <a href="#" class="nav-item nav-link">Blog</a>
-
+                            <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>                         
+                            @auth
+                            <a href="{{ route('booking.user') }}" class="nav-item nav-link">Pesanan Saya</a>
+                            @endauth
                             <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Armada Mobil</a>
                                 <div class="dropdown-menu m-0">
-                                    <a href="#" class="dropdown-item">Our Feature</a>
                                     <a href="{{ route('user.katalog-mobil')}}" class="dropdown-item">Katalog Mobil</a>
-                                    <a href="#" class="dropdown-item">Our Team</a>
-                                    <a href="#" class="dropdown-item">Testimonial</a>
-                                    <a href="#" class="dropdown-item">404 Page</a>
                                 </div>
                             </div>
-                            <a href="contact.html" class="nav-item nav-link">Contact</a>
                         </div>
-                        <a href="#" class="btn btn-primary rounded-pill py-2 px-4">Get Started</a>
+                        <div class="d-flex align-items-center ms-auto">
+                            {{-- Tampil hanya untuk tamu (belum login) --}}
+                                @guest
+                            <a href="{{ route('login') }}" class="btn btn-outline-primary rounded-pill py-2 px-4 me-2">Sign In</a>
+                            <a href="{{ route('register') }}" class="btn btn-primary rounded-pill py-2 px-4">Sign Up</a>
+                                @endguest
+ 
+                            {{-- Tampil hanya untuk yang sudah login --}}
+                                @auth
+                                 @if (Auth::user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-primary rounded-pill py-2 px-4 me-2">Admin</a>
+                                @else
+                            <span class="me-3 fw-semibold text-dark">Halo, {{ Str::before(Auth::user()->name, ' ') }}</span>
+                                 @endif
+ 
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                            <a href="{{ route('logout') }}" class="btn btn-danger rounded-pill py-2 px-4" style="padding: 12px 20px;"
+                            onclick="event.preventDefault(); this.closest('form').submit();">Logout</a>
+                            </form>
+                                @endauth
+                        </div><!--- END Col -->
                     </div>
                 </nav>
             </div>
@@ -109,8 +122,8 @@
                     <div class="col-md-6 col-lg-6 col-xl-3">
                         <div class="footer-item d-flex flex-column">
                             <div class="footer-item">
-                                <h4 class="text-white mb-4">About Us</h4>
-                                <p class="mb-3">Dolor amet sit justo amet elitr clita ipsum elitr est.Lorem ipsum dolor sit amet, consectetur adipiscing elit consectetur adipiscing elit.</p>
+                                <h4 class="text-white mb-4">Tentang Kami</h4>
+                                <p class="mb-3">Sebagai sahabat rental ke mana pun Anda pergi, SEANDAINYA TRANS hadir memberikan solusi transportasi praktis dengan beragam pilihan armada berkualitas dan paket layanan fleksibel sesuai kebutuhan perjalanan Anda.</p>
                             </div>
                             <div class="position-relative">
                                 <input class="form-control rounded-pill w-100 py-3 ps-4 pe-5" type="text" placeholder="Enter your email">
@@ -120,25 +133,29 @@
                     </div>
                     <div class="col-md-6 col-lg-6 col-xl-3">
                         <div class="footer-item d-flex flex-column">
-                            <h4 class="text-white mb-4">Quick Links</h4>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> About</a>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> Cars</a>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> Car Types</a>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> Team</a>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> Contact us</a>
-                            <a href="#"><i class="fas fa-angle-right me-2"></i> Terms & Conditions</a>
+                            <h4 class="text-white mb-4">Tautan Cepat</h4>
+                            <a href="#"><i class="fas fa-angle-right me-2"></i> Keunggulan SEANDAINYA TRANS</a>
+                            <a href="#"><i class="fas fa-angle-right me-2"></i> Tentang SEANDAINYA TRANS</a>
+                            <a href="#"><i class="fas fa-angle-right me-2"></i> Layanan SEANDAINYA TRANS</a>
+                            <a href="#"><i class="fas fa-angle-right me-2"></i> Alur Pemesanan di SEANDAINYA TRANS</a>
+                            <a href="#"><i class="fas fa-angle-right me-2"></i> Ulasan Pelanggan Kami</a>
+                            @auth
+                                @if (Auth::user()->isAdmin())
+                                    <a href="{{ route('admin.dashboard') }}"><i class="fas fa-angle-right me-2"></i>Admin</a>
+                                @endif
+                            @endauth
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-6 col-xl-3">
                         <div class="footer-item d-flex flex-column">
-                            <h4 class="text-white mb-4">Business Hours</h4>
+                            <h4 class="text-white mb-4">Jam Buka</h4>
                             <div class="mb-3">
-                                <h6 class="text-muted mb-0">Mon - Friday:</h6>
-                                <p class="text-white mb-0">09.00 am to 07.00 pm</p>
+                                <h6 class="text-muted mb-0">Senin - Jumat:</h6>
+                                <p class="text-white mb-0">08.00 Pagi - 20.00 Malam</p>
                             </div>
                             <div class="mb-3">
-                                <h6 class="text-muted mb-0">Saturday:</h6>
-                                <p class="text-white mb-0">10.00 am to 05.00 pm</p>
+                                <h6 class="text-muted mb-0">Sabtu Minggu:</h6>
+                                <p class="text-white mb-0">09.00 Pagi - 16.00 Sore</p>
                             </div>
                             <div class="mb-3">
                                 <h6 class="text-muted mb-0">Vacation:</h6>
@@ -148,16 +165,13 @@
                     </div>
                     <div class="col-md-6 col-lg-6 col-xl-3">
                         <div class="footer-item d-flex flex-column">
-                            <h4 class="text-white mb-4">Contact Info</h4>
-                            <a href="#"><i class="fa fa-map-marker-alt me-2"></i> 123 Street, New York, USA</a>
-                            <a href="mailto:info@example.com"><i class="fas fa-envelope me-2"></i> info@example.com</a>
-                            <a href="tel:+012 345 67890"><i class="fas fa-phone me-2"></i> +012 345 67890</a>
-                            <a href="tel:+012 345 67890" class="mb-3"><i class="fas fa-print me-2"></i> +012 345 67890</a>
+                            <h4 class="text-white mb-4">Info Kontak</h4>
+                            <a href="#"><i class="fa fa-map-marker-alt me-2"></i> Jl. Suci Banjarwangunan, Cirebon</a>
+                            <a href="mailto:info@example.com"><i class="fas fa-envelope me-2"></i> seandainyatranscrb@gmail.com</a>
                             <div class="d-flex">
-                                <a class="btn btn-secondary btn-md-square rounded-circle me-3" href=""><i class="fab fa-facebook-f text-white"></i></a>
-                                <a class="btn btn-secondary btn-md-square rounded-circle me-3" href=""><i class="fab fa-twitter text-white"></i></a>
-                                <a class="btn btn-secondary btn-md-square rounded-circle me-3" href=""><i class="fab fa-instagram text-white"></i></a>
-                                <a class="btn btn-secondary btn-md-square rounded-circle me-0" href=""><i class="fab fa-linkedin-in text-white"></i></a>
+                                <a class="btn btn-secondary btn-md-square rounded-circle me-3" href="https://www.facebook.com/syahlaa.ra.1"><i class="fab fa-facebook-f text-white"></i></a>
+                                <a class="btn btn-secondary btn-md-square rounded-circle me-3" href="https://www.instagram.com/seandainya_transcirebon?jplx=M250ZzJ0dmV3cWs="><i class="fab fa-instagram text-white"></i></a>
+                               
                             </div>
                         </div>
                     </div>
@@ -171,7 +185,7 @@
             <div class="container">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-6 text-center text-md-start mb-md-0">
-                        <span class="text-body"><a href="#" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i>Your Site Name</a>, All right reserved.</span>
+                        <span class="text-body"><a href="#" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i>SEANDAINYA TRANS CIREBON</a>, All right reserved.</span>
                     </div>
                     <div class="col-md-6 text-center text-md-end text-body">
                         <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->

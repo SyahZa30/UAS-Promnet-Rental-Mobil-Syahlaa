@@ -4,16 +4,26 @@
   @if (session('success'))
   @endif
  
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="card border-0 shadow-sm text-white mt-3 mb-3" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
+            <div class="card-body p-4">
+              <p class="text-uppercase small fw-semibold mb-1 opacity-75">Jenis Kendaraan</p>
+              <h4 class="fw-bold mb-1">Manajemen Jenis Kendaraan</h4>
+              <p class="mb-0 opacity-75">Kelola Jenis Kendaraan rental SEANDAINYA TRANS.</p>
+            </div>
+          </div> 
+        </div>
+<div class="container-fluid px-3 px-lg-4 py-4">
+  <div class="card">
+    <div class="card-body"> 
+      <div class="table-responsive">
   <div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('admin.jenis-kendaraan.create') }}" class="btn-custom btn-custom-primary">
+    
+    <a href="{{ route('admin.jenis-kendaraan.create') }}" class="btn-custom btn-custom-primary btn btn-primary mb-3">
       <i class="bi bi-plus-lg"></i> Tambah Jenis Kendaraan
     </a>
   </div>
- 
-  <div class="card">
-    <div class="card-body">
-    <div class="table-responsive">
-      <table class="table-custom">
+      <table class="table-custom table table-bordered table-striped align-middle">
         <thead>
           <tr>
             <th>No</th>
@@ -53,6 +63,7 @@
         </tbody>
       </table>
     </div>
+</div>
 </div>
 </div>
 @endsection

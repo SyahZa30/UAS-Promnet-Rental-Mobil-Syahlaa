@@ -9,7 +9,8 @@ class HomeController extends Controller
 {
     public function beranda()
 {
-    return view('user.home');
+    $mobils = Mobil::all();
+    return view('user.home', compact('mobils'));
 }
 public function katalogMobil()
 {

@@ -5,32 +5,30 @@
 @section('content')
 
 
-      <main class="dashboard-content">
+<main class="dashboard-content">
         <div class="container-fluid px-3 px-lg-4 py-4">
-          <div class="page-heading">
-            <div class="page-heading-copy">
-              <span class="page-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
-              <div>
-                <p class="eyebrow mb-1">Data</p>
-                <h1 class="h3 mb-1">Manajemen Data Armada Mobil</h1>
-                <p class="text-muted mb-0">Use responsive, searchable tables for operational records.</p>
-              </div>
+          <div class="card border-0 shadow-sm text-white mt-3 mb-3" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
+            <div class="card-body p-4">
+              <p class="text-uppercase small fw-semibold mb-1 opacity-75">Data</p>
+              <h4 class="fw-bold mb-1">Manajemen Data Armada Mobil</h4>
+              <p class="mb-0 opacity-75">Kelola Data Armada Mobil rental SEANDAINYA TRANS.</p>
             </div>
-            
-          </div>
+          </div> 
+        </div>
           @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session('success') }}
               <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
           @endif
+      <div class="container-fluid px-3 px-lg-4 py-4">
           <section class="panel">
             <div class="panel-header">
               <div>
               <h2 class="h5 mb-1 section-title">
               <i class="bi bi-table" aria-hidden="true"></i>
-              <span>Advanced Table</span></h2>
-              <p class="text-muted mb-0">Searchable responsive table for orders and customer data.</p>
+              <span>Tabel Data</span></h2>
+              <p class="text-muted mb-0">Pencarian tabel data mobil responsif.</p>
               </div>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <form action="{{ route('admin.mobil.index') }}" method="GET" class="d-flex gap-2">
@@ -46,6 +44,7 @@
             </div>
             </div>
             <div class="table-responsive"><table class="table align-middle mb-0" id="ordersTable" data-searchable-table>
+          <table class="table-custom table table-bordered table-striped align-middle">
               <thead>
                 <tr>
                   <th>No</th>
@@ -79,7 +78,9 @@
                 <span class="badge-table failed">Habis</span>
                   @endif</td>
                 <td class="text-end">
-                  <a href="{{ route('admin.mobil.edit', $mobil) }}" class="btn btn-light btn-sm">Edit</a> <a href="{{ route('admin.mobil.show', $mobil) }}" class="btn btn-light btn-sm">Detail</a>
+                  <div class="d-flex align-items-center justify-content-end gap-2">
+                  <a href="{{ route('admin.mobil.edit', $mobil) }}" class="btn-custom btn-custom-warning btn-custom-sm">Edit</a> 
+                  <a href="{{ route('admin.mobil.show', $mobil) }}" class="btn-custom btn-custom-info btn-custom-sm">Detail</a>
                   <form action="{{ route('admin.mobil.destroy', $mobil) }}" class="d-inline" method="POST"
                     onsubmit="return confirm('Hapus mobil ini?')">
                     @csrf
@@ -88,6 +89,7 @@
                     <i class="bi bi-trash"></i> Hapus
                     </button>
                     </form>
+                    </div>
                 </td>
               </tr>
               @empty
@@ -101,5 +103,5 @@
         <div class="d-flex justify-content-center mt-3">
           {{ $mobils->links() }}
         </div>
-      </main>
+</main>
 @endsection

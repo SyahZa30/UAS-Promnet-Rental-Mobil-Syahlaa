@@ -3,8 +3,8 @@
         <a class="brand-mark" href="{{ route('admin.dashboard') }}" aria-label="adminHMD dashboard">
           <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
           <span class="brand-copy">
-            <span class="brand-title">Syahlaa</span>
-            <span class="brand-subtitle">Admin Template</span>
+            <span class="brand-title">SEANDAINYA TRANS</span>
+            <span class="brand-subtitle">Admin dasboard</span>
           </span>
         </a>
       </div>
@@ -23,15 +23,18 @@
         <span class="nav-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
         <span class="nav-text">Data Jenis Kendaraan</span>
       </a>
-      
-  
 
+      <!--Data Pesenan -->
+       <a class="nav-link {{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}" href="{{ route('admin.pesanan.index') }}">
+          <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="nav-text">Data Pesanan</span>
+        </a>
       </nav>
         
       <div class="sidebar-user">
-        <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ asset('assetsAdmin/images/avatar/avatar.jpg') }}" alt="Admin Hasan">
-        <strong>Admin Syahlaa</strong>
-        <small>Active Workspace</small>
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ asset('assetsAdmin/images/avatar/avatar-21.jpg') }}" alt="Admin Hasan">
+        <strong>{{ Auth::user()->name }}</strong>
+        <small>{{ Auth::user()->email }}</small>
       </div>
 
       <div class="sidebar-footer">
