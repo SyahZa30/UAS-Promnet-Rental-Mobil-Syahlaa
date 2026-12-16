@@ -13,56 +13,45 @@ class JenisKendaraanController extends Controller
      */
    public function index()
     {
-        // withCount menambah kolom buku_count (jumlah buku per kategori)
-        $jenisKendaraan = JenisKendaraan::withCount('mobil')->orderBy('nama_jenis_kendaraan')->get();
+        // Eloquent untuk menghitung jumlah unit mobil yang terhubung di setiap kategori secara otomatis dan menyimpannya ke kolom virtual mobil_count
+        $jenisKendaraan = JenisKendaraan::withCount('mobil')->orderBy('nama_jenis_kendaraan')->get(); ////Mengurutkan kategori berdasarkan abjad A–Z lalu mengambil seluruh datanya
  
-        return view('admin.jenis-kendaraan.index', compact('jenisKendaraan'));
+        return view('admin.jenis-kendaraan.index', compact('jenisKendaraan')); //Mengirim koleksi $jenisKendaraan ke tampilan admin.jenis-kendaraan.index
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create()
     {
-        $jenisKendaraan = new JenisKendaraan();
+        $jenisKendaraan = new JenisKendaraan(); //Membuat objek kosong JenisKendaraan sebelum dikirim ke halaman create
  
-        return view('admin.jenis-kendaraan.create', compact('jenisKendaraan'));
+        return view('admin.jenis-kendaraan.create', compact('jenisKendaraan')); //agar file parsial _form.blade.php tidak mengalami error saat membaca properti $jenisKendaraan->nama_jenis_kendaraan
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store(Request $request)
     {
-        JenisKendaraan::create($this->validasi($request));
+        JenisKendaraan::create($this->validasi($request)); //validasi input lewat $this->validasi($request) lalu langsung menyimpannya sebagai baris baru ke database lewat JenisKendaraan::create(...)
  
         return redirect()->route('admin.jenis-kendaraan.index')
             ->with('success', 'Jenis Kendaraan berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+   
     public function edit(JenisKendaraan $jenisKendaraan)
     {
-        return view('admin.jenis-kendaraan.edit', compact('jenisKendaraan'));
+        return view('admin.jenis-kendaraan.edit', compact('jenisKendaraan')); //otomatis mencari data kategori di database sesuai ID pada URL lalu mengirimkannya ke view edit
     }
 
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function update(Request $request, JenisKendaraan $jenisKendaraan)
     {
-        $jenisKendaraan->update($this->validasi($request));
+        $jenisKendaraan->update($this->validasi($request)); //validasi input terbaru,$jenisKendaraan->update(...), lalu mengalihkan ke halaman index dengan pesan sukses
  
         return redirect()->route('admin.jenis-kendaraan.index')
             ->with('success', 'Jenis Kendaraan berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function destroy(JenisKendaraan $jenisKendaraan)
     {
         $jenisKendaraan->delete();   // mobil pada jenis kendaraan ini ikut terhapus (cascade)
@@ -72,12 +61,9 @@ class JenisKendaraanController extends Controller
     }
 
 
-    /**
-     * Remove the specified resource from storage.
-     */
     private function validasi(Request $request): array
     {
-        return $request->validate([
+        return $request->validate([  //agar aturan validasi tidak ditulis dua kali di store() dan update()
             'nama_jenis_kendaraan' => 'required|string|max:100',
         ], [
             'required' => ':attribute wajib diisi.',

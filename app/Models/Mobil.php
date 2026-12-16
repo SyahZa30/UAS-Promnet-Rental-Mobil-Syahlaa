@@ -9,9 +9,9 @@ class Mobil extends Model
 
 {
     use HasFactory;
-    protected $table = 'mobil';
+    protected $table = 'mobil'; //Mengarahkan model Mobil secara eksplisit ke tabel mobil bukan mobils
 
-    protected $fillable = [
+    protected $fillable = [ //Mendaftarkan 16 kolom spesifikasi, 9 tarif sewa (Dalam Kota, Luar Kota, Luar Pulau), stok, dan gambar yang aman diisi maupun diubah oleh admin
         'jenis_kendaraan_id',
         'nama_mobil',
         'transmisi',
@@ -30,11 +30,11 @@ class Mobil extends Model
         'gambar'
     ];
 
-    public function jenisKendaraan()
+    public function jenisKendaraan() //relasi belongsTo ke model JenisKendaraan lewat kolom jenis_kendaraan_id
     {
         return $this->belongsTo(JenisKendaraan::class, 'jenis_kendaraan_id');
     }
-    public function getGambarUrlAttribute(): string
+    public function getGambarUrlAttribute(): string //Eloquent yang membentuk properti virtual jadi ga perlu banyak kode
     {
         if (! $this->gambar) {
             return asset('assetsUser/img/car-1.png');   // gambar bawaan

@@ -3,16 +3,18 @@
         <label for="nama_mobil" class="form-label">Nama Mobil</label>
         <input type="text" class="form-control @error('nama_mobil') is-invalid @enderror" id="nama_mobil" name="nama_mobil" value="{{ old('nama_mobil', $mobil->nama_mobil ?? '') }}" required>
         @error('nama_mobil')
-            <div class="invalid-feedback">{{ $message }}</div>
+            <div class="invalid-feedback">{{ $message }}</div> {{--merah klo kotak kosong--}}
         @enderror
     </div>
     <div class="col-md-6">
         <label for="jenis_kendaraan_id" class="form-label">Jenis Kendaraan</label>
+        {{--menampilkan semua pilihan kategori dari database--}}
         <select class="form-select @error('jenis_kendaraan_id') is-invalid @enderror" id="jenis_kendaraan_id" name="jenis_kendaraan_id" required>
             <option value="">Pilih Jenis Kendaraan</option>
             @foreach ($jenisKendaraans as $item)
+            {{--mempertahankan pilihan terakhir saat validasi gagal, otomatis memilih kategori lama saat mode Edit--}}
                 <option value="{{ $item->id }}" {{ old('jenis_kendaraan_id', $mobil->jenis_kendaraan_id ?? '') == $item->id ? 'selected' : '' }}>
-                    {{ $item->nama_jenis_kendaraan }}
+                    {{ $item->nama_jenis_kendaraan }} 
                 </option>
             @endforeach
         </select>
@@ -126,6 +128,7 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
  
+        {{--bernilai false saat sedang menambah mobil baru, bernilai true saat sedang mengedit mobil yang sudah ada di database--}}
         @if ($mobil->exists)
             <img src="{{ $mobil->gambar_url }}" alt="Gambar {{ $mobil->nama_mobil }}"
                  class="img-thumbnail mt-2" style="max-height: 120px;">

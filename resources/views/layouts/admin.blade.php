@@ -27,19 +27,20 @@
   <div class="admin-shell">
     <div class="sidebar-backdrop" data-sidebar-close></div>
 
-    @include('layouts.sidebar-admin')
+    @include('layouts.sidebar-admin') {{--menyisipkan menu samping kiri dari file terpisah--}}
 
     <div class="admin-main">
       <nav class="navbar admin-navbar navbar-expand bg-white">
         <div class="container-fluid px-3 px-lg-4">
-          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar"> {{--tombol garis tiga untuk membuka/menutup sidebar.--}}
             <span></span>
             <span></span>
             <span></span>
           </button>
+          {{--pencarian Data Mobil dari admin.mobil.index, fungsi request()->routeIs(...) mengecek halaman mana yang sedang dibuka admin ika sedang di halaman Jenis Kendaraan, form pencarian otomatis mengarah ke admin.jenis-kendaraan.index, lalu jika di halaman Pesanan, otomatis mengarah ke admin.pesanan.index--}}
           @php
-          $searchAction= route('admin.mobil.index');
-          if (request()->routeIs('admin.jenis-kendaraan.*'))
+          $searchAction= route('admin.mobil.index'); 
+          if (request()->routeIs('admin.jenis-kendaraan.*')) 
             $searchAction = route('admin.jenis-kendaraan.index');
           elseif (request()->routeIs('admin.pesanan.*'))
             $searchAction = route('admin.pesanan.index');
@@ -77,14 +78,14 @@
             <div class="dropdown">
               <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <img class="avatar-img avatar-sm rounded-circle object-fit-cover" style="width: 32px; height: 32px;" src="{{ asset('assetsAdmin/images/avatar/avatar-21.jpg') }}" alt="Admin Syahlaa">
-                <span class="profile-name d-none d-sm-inline">{{ Auth::user()->name }}</span>
+                <span class="profile-name d-none d-sm-inline">{{ Auth::user()->name }}</span> {{--Mengambil dan menampilkan nama akun admin yang sedang login--}}
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+                <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li> {{--Mengambil dan menampilkan nama akun admin yang sedang login--}}
                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Edit Profile</a></li>
                 <li><a class="dropdown-item" href="{{ route('user.beranda') }}">Lihat Website</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <form method="POST" action="{{ route('logout') }}">
+                <form method="POST" action="{{ route('logout') }}"> {{--sebagai standar keamanan Laravel agar user tidak bisa di-logout secara paksa--}}
                   @csrf
                   <button type="submit" class="dropdown-item">Logout</button>
                 </form>
@@ -94,7 +95,7 @@
         </div>
       </nav>
                 
-              @yield('content')
+              @yield('content') {{--Titik lubang tempat seluruh isi halaman anak (seperti dashboard.blade.php atau jenis-kendaraan/index.blade.php) disuntikkan saat dibuka--}}
 
       <footer class="admin-footer">
         <div class="container-fluid px-3 px-lg-4">

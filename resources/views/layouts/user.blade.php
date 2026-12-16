@@ -76,7 +76,7 @@
                         <div class="navbar-nav mx-auto py-0">
                             <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>                         
                             @auth
-                            <a href="{{ route('booking.user') }}" class="nav-item nav-link">Pesanan Saya</a>
+                            <a href="{{ route('booking.user') }}" class="nav-item nav-link">Pesanan Saya</a> {{--hanya muncul jika pengguna sudah login--}}
                             @endauth
                             <div class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Armada Mobil</a>

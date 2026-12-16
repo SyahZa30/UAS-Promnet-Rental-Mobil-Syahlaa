@@ -5,8 +5,8 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
 <section class="panel">
   <div class="text-start">
-    <h4 class="mb-3">{{ $mobil->nama_mobil }}</h4>
-    <img src="{{ $mobil->gambar_url }}" alt="Gambar {{ $mobil->nama_mobil }}"
+    <h4 class="mb-3">{{ $mobil->nama_mobil }}</h4> {{--judul nama mobil--}}
+    <img src="{{ $mobil->gambar_url }}" alt="Gambar {{ $mobil->nama_mobil }}" {{--menampilkan foto utama mobil--}}
      class="img-thumbnail mb-3" style="max-height: 220px;">
 
  
@@ -17,7 +17,7 @@
       </tr>
       <tr>
         <th>Jenis Kendaraan</th>
-        <td>{{ $mobil->jenisKendaraan->nama_jenis_kendaraan }}</td>
+        <td>{{ $mobil->jenisKendaraan->nama_jenis_kendaraan }}</td> {{--penggunaan Relasi Model belongsto $mobil, langsung memanggil relasi jenisKendaraan untuk mengambil nama kategorinya--}}
       </tr>
       <tr>
         <th>kapasitas Penumpang</th>
@@ -39,7 +39,7 @@
         <th>Status</th>
         <td>
           @if ($mobil->stok > 0)
-            <span class="badge-table success">Tersedia</span>
+            <span class="badge-table success">Tersedia</span> {{--stok lebih dari nol maka tersedia, stok kurang dari nol maka habis--}}
           @else
             <span class="badge-table failed">Habis</span>
           @endif
@@ -57,7 +57,7 @@
       </tr>
         <tr>
             <th>Harga Lepas Kunci</th>
-            <td>Rp {{ number_format($mobil->harga_lepas_kunci, 0, ',', '.') }}</td>
+            <td>Rp {{ number_format($mobil->harga_lepas_kunci, 0, ',', '.') }}</td> {{--memformat angka mentah di database--}}
         </tr>
         <tr>
             <th>Harga Dengan Sopir</th>
@@ -130,10 +130,10 @@
     </table>
  
     <div class="d-flex gap-2">
-      <a href="{{ route('admin.mobil.edit', $mobil) }}" class="btn-custom btn-custom-warning">
+      <a href="{{ route('admin.mobil.edit', $mobil) }}" class="btn-custom btn-custom-warning"> {{--objek $mobil menuju halaman form ubah data--}}
         <i class="bi bi-pencil"></i> Edit
       </a>
-      <a href="{{ route('admin.mobil.index') }}" class="btn-custom btn-custom-secondary">
+      <a href="{{ route('admin.mobil.index') }}" class="btn-custom btn-custom-secondary"> {{--mengarahkan admin pulang ke daftar utama armada mobil--}}
         Kembali
       </a>
     </div>

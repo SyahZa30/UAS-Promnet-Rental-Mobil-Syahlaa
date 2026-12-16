@@ -2,23 +2,19 @@
 
 namespace App\Http\Middleware;
 
-use Closure;
-use Illuminate\Http\Request;
+use Closure;  //Penunjuk jalan untuk meneruskan permintaan ke tahap berikutnya
+use Illuminate\Http\Request; //Objek untuk membaca data permintaan yang masuk
 use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next, string $role): Response
+    
+    public function handle(Request $request, Closure $next, string $role): Response 
     {
-        if (!auth()->check() || auth()->user()->role !== $role) {
-            abort(403, 'Unauthorized action.');
+        if (!auth()->check() || auth()->user()->role !== $role) { //Apakah nilai kolom role milik pengguna yang sedang login tidak identik dengan 'admin'?
+            abort(403, 'Unauthorized action.'); //menghentikan proses dan memunculkan halaman error
         }
 
-        return $next($request);
+        return $next($request);  //Jika lolos pemeriksaan, maka langsung ke halaman dashboard
     }
 }

@@ -10,6 +10,7 @@
       </div>
 
       <nav class="sidebar-nav">
+      {{--warna menu aktif secara otomatis sesuai halaman yang dibuka--}}
         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}" aria-current="page">
           <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
           <span class="nav-text">Dashboard</span>
@@ -33,7 +34,7 @@
         
       <div class="sidebar-user">
         <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ asset('assetsAdmin/images/avatar/avatar-21.jpg') }}" alt="Admin Hasan">
-        <strong>{{ Auth::user()->name }}</strong>
+        <strong>{{ Auth::user()->name }}</strong> {{--mencetak nama admin yg sedang login--}}
         <small>{{ Auth::user()->email }}</small>
       </div>
 

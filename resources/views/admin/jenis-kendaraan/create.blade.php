@@ -1,3 +1,4 @@
+{{--Menempelkan halaman ini ke kerangka induk--}}
 @extends('layouts.admin')
  
 
@@ -5,9 +6,11 @@
 <div class="card">
 <div class="card-body">
   <div class="text-start">
+{{--Membuka formulir saat disubmit, data dikirim memakai metode POST menuju method store() pada JenisKendaraanController--}}
     <form action="{{ route('admin.jenis-kendaraan.store') }}" method="POST">
       @csrf
  
+{{--Memanggil dan menempelkan seluruh isi file _form.blade.php ke dalam form ini--}}
       @include('admin.jenis-kendaraan._form')
  
       <div class="d-flex gap-2">

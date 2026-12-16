@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"> {{--Mengatur atribut bahasa HTML otomatis mengikuti pengaturan bahasa aplikasi Laravel--}}
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="csrf-token" content="{{ csrf_token() }}">  {{--Menyimpan token keamanan CSRF--}}
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Laravel') }}</title>  {{--Mengambil nilai APP_NAME dari file .env sebagai judul halaman--}}
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -22,14 +22,14 @@
             @isset($header)
                 <header class="bg-white shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+                        {{ $header }}  {{--Mengecek halaman anak mengirimkan judul header; jika ada (@isset), maka judul tersebut ditampilkan di dalam kotak putih di bawah navbar--}}
                     </div>
                 </header>
             @endisset
 
             <!-- Page Content -->
             <main>
-                {{ $slot }}
+                {{ $slot }} {{--tempat konten utama untuk komponen Blade--}}
             </main>
         </div>
     </body>
